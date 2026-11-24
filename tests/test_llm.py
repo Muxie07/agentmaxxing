@@ -147,3 +147,13 @@ def test_retries_are_logged_without_the_key() -> None:
     c.complete_json("s", "u", {})
     assert len(LOGS) == 1 and "HTTP 429, retry 1/6 in 2s" in LOGS[0]
     assert KEY not in LOGS[0]
+
+
+def test_daily_quota_429_is_not_retried() -> None:
+    quota = "GenerateRequestsPerDayPerProjectPerModel-FreeTier"
+    body = json.dumps({"error": {"code": 429, "details": [{"quotaId": quota}]}})
+    opener = FakeOpener([(429, body)])
+    c, sleeps = client(opener)
+    with pytest.raises(GeminiError, match="daily quota exhausted"):
+        c.complete_json("s", "u", {})
+    assert sleeps == [] and len(opener.requests) == 1
