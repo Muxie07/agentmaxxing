@@ -15,6 +15,7 @@ import pytest
 from agentmaxxing.llm import GeminiClient, GeminiError, OllamaClient, make_client, read_env_key
 
 KEY = "test-key-abc123-not-real"
+LOGS: list[str] = []
 
 
 def reply(text: str, version: str = "gemini-test-001") -> dict[str, Any]:
@@ -42,7 +43,9 @@ class FakeOpener:
 
 def client(opener: FakeOpener, **kw: Any) -> tuple[GeminiClient, list[float]]:
     sleeps: list[float] = []
-    c = GeminiClient("gemini-x", api_key=KEY, opener=opener, sleep=sleeps.append, **kw)
+    c = GeminiClient(
+        "gemini-x", api_key=KEY, opener=opener, sleep=sleeps.append, log=LOGS.append, **kw
+    )
     return c, sleeps
 
 
@@ -135,3 +138,12 @@ def test_evaluation_aborted_propagates_instead_of_counting_as_failure() -> None:
 
     with pytest.raises(EvaluationAborted):
         evaluate([example], extract)
+
+
+def test_retries_are_logged_without_the_key() -> None:
+    LOGS.clear()
+    opener = FakeOpener([(429, f"quota for {KEY} exceeded"), reply("{}")])
+    c, _ = client(opener)
+    c.complete_json("s", "u", {})
+    assert len(LOGS) == 1 and "HTTP 429, retry 1/6 in 2s" in LOGS[0]
+    assert KEY not in LOGS[0]

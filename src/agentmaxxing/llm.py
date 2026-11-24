@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 import time
 import urllib.error
 import urllib.request
@@ -68,6 +69,11 @@ class OllamaClient:
 
 # ---------------------------------------------------------------- Gemini
 
+
+def _stderr(message: str) -> None:
+    print(message, file=sys.stderr, flush=True)
+
+
 GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta"
 RETRY_STATUSES = frozenset({429, 500, 502, 503, 504})
 
@@ -111,11 +117,12 @@ class GeminiClient:
         env_file: str | Path = ".env",
         temperature: float = 0.0,
         seed: int = 0,
-        timeout: float = 120.0,
+        timeout: float = 90.0,
         max_retries: int = 6,
         base_delay: float = 2.0,
         sleep: Callable[[float], None] = time.sleep,
         opener: Callable[..., Any] = urllib.request.urlopen,
+        log: Callable[[str], None] | None = None,
     ) -> None:
         key = api_key or read_env_key("GEMINI_API_KEY", env_file)
         if not key:
@@ -129,6 +136,7 @@ class GeminiClient:
         self.base_delay = base_delay
         self._sleep = sleep
         self._open = opener
+        self._log = log if log is not None else _stderr
         self.model_version: str | None = None
         self.schema_fallbacks = 0
         self.retries = 0
@@ -175,14 +183,24 @@ class GeminiClient:
                     )
                     attempt += 1
                     self.retries += 1
-                    self._sleep(min(delay, 120.0))
+                    wait = min(delay, 120.0)
+                    self._log(
+                        f"[gemini] HTTP {exc.code}, retry {attempt}/{self.max_retries} in "
+                        f"{wait:.0f}s: {' '.join(detail.split())[:160]}"
+                    )
+                    self._sleep(wait)
                     continue
                 raise GeminiError(f"Gemini HTTP {exc.code}: {detail}") from None
             except OSError as exc:
                 if attempt < self.max_retries:
                     attempt += 1
                     self.retries += 1
-                    self._sleep(min(self.base_delay * (2**attempt), 120.0))
+                    wait = min(self.base_delay * (2**attempt), 120.0)
+                    self._log(
+                        f"[gemini] network error, retry {attempt}/{self.max_retries} in "
+                        f"{wait:.0f}s: {self._scrub(str(exc))[:160]}"
+                    )
+                    self._sleep(wait)
                     continue
                 raise GeminiError(f"cannot reach Gemini: {self._scrub(str(exc))}") from None
 
