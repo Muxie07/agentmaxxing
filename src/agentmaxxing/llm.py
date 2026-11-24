@@ -70,6 +70,12 @@ class OllamaClient:
 # ---------------------------------------------------------------- Gemini
 
 
+def _is_daily_quota(detail: str) -> bool:
+    """True for 429s caused by a per-day quota, which a short backoff cannot fix."""
+    lowered = detail.lower()
+    return "perday" in lowered or "per day" in lowered or "per_day" in lowered
+
+
 def _stderr(message: str) -> None:
     print(message, file=sys.stderr, flush=True)
 
@@ -174,6 +180,11 @@ class GeminiClient:
                     return data
             except urllib.error.HTTPError as exc:
                 detail = self._scrub(exc.read().decode("utf-8", "replace")[:500])
+                if exc.code == 429 and _is_daily_quota(detail):
+                    raise GeminiError(
+                        f"Gemini HTTP 429 daily quota exhausted for {self.model} "
+                        f"(not retried; resets daily): {detail}"
+                    ) from None
                 if exc.code in RETRY_STATUSES and attempt < self.max_retries:
                     retry_after = exc.headers.get("Retry-After") if exc.headers else None
                     delay = (
