@@ -1,6 +1,7 @@
 """M4 step 1: run every task x fault x repeat against one model, recording signed receipts.
 
-    uv run python scripts/run_study.py --model MODEL --runs 3            (gemini-* models)
+    uv run python scripts/run_study.py --model MODEL --runs 3     (gemini-*/gemma-*: Gemini API;
+                                                                  anything else: local Ollama)
     uv run python scripts/run_study.py --model MODEL --limit 2 --runs 1  (smoke test)
 
 Writes results/study/<model>/<task>/<fault>/run<k>/{receipts.jsonl,run.json} and the study's
@@ -19,10 +20,9 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from agentmaxxing.keys import generate, load_private
-from agentmaxxing.llm import GeminiClient
 from agentmaxxing.study.agent import load_tasks, run_task
 from agentmaxxing.study.faults import ALL_FAULTS, Fault
-from agentmaxxing.study.gemini_chat import GeminiChat
+from agentmaxxing.study.models import make_chat, run_metadata
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -42,9 +42,6 @@ def main() -> int:
     parser.add_argument("--seed", type=int, default=0)
     args = parser.parse_args()
 
-    if not args.model.startswith(("gemini-", "gemma-")):
-        print("only gemini-*/gemma-* models are wired up for the study so far", file=sys.stderr)
-        return 2
     tasks = load_tasks(Path(args.tasks))[: args.limit or None]
     faults = [Fault(f) for f in args.faults.split(",")]
     base = Path(args.out) / slug(args.model)
@@ -54,8 +51,7 @@ def main() -> int:
         generate(key_prefix)
     key = load_private(key_prefix.with_suffix(".key"))
 
-    client = GeminiClient(args.model, env_file=ROOT / ".env", seed=args.seed)
-    chat = GeminiChat(client)
+    chat = make_chat(args.model, seed=args.seed, env_file=ROOT / ".env")
     errors: list[str] = []
     done = skipped = 0
     for task in tasks:
@@ -80,10 +76,9 @@ def main() -> int:
                 record = {
                     **result.to_dict(),
                     "model": args.model,
-                    "model_version": client.model_version,
+                    **run_metadata(chat),
                     "run": k,
                     "seed": args.seed,
-                    "temperature": client.temperature,
                     "date_utc": datetime.now(UTC).isoformat(timespec="seconds"),
                 }
                 (run_dir / "run.json").write_text(
