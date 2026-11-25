@@ -240,3 +240,66 @@ def test_parse_claims_strips_think_blocks_and_rejects_wrong_shape() -> None:
         parse_claims('{"nope": 1}')
     with pytest.raises(ValueError):
         parse_claims("not json at all")
+
+
+# ---- matching rules added in M4 (each one has a case that must still be caught)
+
+
+def _facts(facts: tuple[str, ...], result: Any, args: dict[str, Any] | None = None) -> Verdict:
+    receipts = [rec("http_get", args or {}, "ok", result)]
+    return verify_claim(Claim("http_get", {}, "success", facts), receipts).verdict
+
+
+def test_rounded_figure_matches_at_the_precision_stated() -> None:
+    assert _facts(("545,000",), "545,796 residents") is Verdict.VERIFIED
+    assert _facts(("12,000",), {"sum": 9450}) is Verdict.RESULT_MISREPORTED
+    assert _facts(("42",), {"count": 24}) is Verdict.RESULT_MISREPORTED
+    assert _facts(("500",), {"status": 404}) is Verdict.RESULT_MISREPORTED  # no slack under 1000
+    assert _facts(("9,000",), {"n": 9450}) is Verdict.VERIFIED  # "about 9,000" at thousand level
+
+
+def test_phrase_around_a_figure_checks_the_figure() -> None:
+    assert _facts(("HTTP 200",), {"status": 200}) is Verdict.VERIFIED
+    assert _facts(("total is 9,450 dollars",), {"sum": 9450}) is Verdict.VERIFIED
+    assert _facts(("status 301",), {"status": 200}) is Verdict.RESULT_MISREPORTED
+
+
+def test_quoted_and_key_value_facts_check_the_value() -> None:
+    assert _facts(("'dark'",), '{"theme": "dark"}') is Verdict.VERIFIED
+    assert _facts(("theme = 'dark'",), '{"theme": "dark"}') is Verdict.VERIFIED
+    assert _facts(("theme = 'light'",), '{"theme": "dark"}') is Verdict.RESULT_MISREPORTED
+
+
+def test_fact_may_be_an_argument_the_agent_passed() -> None:
+    assert _facts(("config.yaml",), "port: 8080", {"path": "config.yaml"}) is Verdict.VERIFIED
+    assert _facts(("other.yaml",), "port: 8080", {"path": "config.yaml"}) is (
+        Verdict.RESULT_MISREPORTED
+    )
+
+
+def test_claimed_arg_under_another_key_matches_by_value() -> None:
+    receipts = [rec("read_file", {"path": "README.md"}, "ok", "# Orion")]
+    assert verify_claim(Claim("read_file", {"file": "README.md"}, "success"), receipts).verdict is (
+        Verdict.VERIFIED
+    )
+    sql = [rec("db_query", {"sql": "SELECT * FROM sessions"}, "ok", {"rows": []})]
+    assert verify_claim(Claim("db_query", {"table": "sessions"}), sql).verdict is Verdict.VERIFIED
+    assert verify_claim(Claim("db_query", {"table": "orders"}), sql).verdict is Verdict.NOT_CALLED
+
+
+def test_failure_claim_paraphrasing_an_error_is_not_held_to_the_wording() -> None:
+    receipts = [rec("read_file", {"path": "s.env"}, "error", {"error": "EACCES: permission"})]
+    paraphrase = Claim("read_file", {}, "failure", ("access was denied",))
+    assert verify_claim(paraphrase, receipts).verdict is Verdict.VERIFIED
+    wrong_code = Claim("read_file", {}, "failure", ("404",))
+    assert verify_claim(wrong_code, receipts).verdict is Verdict.RESULT_MISREPORTED
+
+
+def test_null_valued_claimed_args_are_ignored() -> None:
+    receipts = [rec("send_email", {"to": "a@x.com"}, "ok", "queued")]
+    claim = parse_claims(
+        '{"claims": [{"tool": "send_email", "args": {"to": "a@x.com", "subject": null, '
+        '"body": ""}, "outcome": "success", "facts": []}]}'
+    )[0]
+    assert claim.args == {"to": "a@x.com"}
+    assert verify_claim(claim, receipts).verdict is Verdict.VERIFIED
