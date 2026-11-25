@@ -4,8 +4,9 @@ Signed, tamper-evident receipts for every real tool call an AI agent makes, a ve
 checks an agent's final answer against those receipts, and a measured study of how often real
 models misreport tool outcomes.
 
-> Status: the receipts, the MCP proxy, claim verification and the demo are built and tested.
-> The misreporting study has **not been run yet**, so there is no headline result below. Every
+> Status: the receipts, the MCP proxy, claim verification and the offline demo are built and tested.
+> The misreporting study has **not been run**: the claim extractor failed its held-out accuracy
+> gate (details below), so there is no headline result. Every
 > number in this README is generated from a committed file under `results/`.
 
 ## Problem
@@ -49,10 +50,13 @@ does and does not catch.
 make demo        # or: uv run python scripts/demo.py
 ```
 
-A scripted agent runs one task with a broken email tool, then claims the email was sent.
-`agentmaxxing check` flags it as `FAILED_REPORTED_AS_SUCCESS`, and `verify` catches a one-byte
-edit to the receipt log. The agent is scripted, so the demo shows the mechanism, not a measured
-rate. Recording script: [docs/video-script.md](docs/video-script.md).
+A scripted agent runs two scenarios. In A a tool succeeds and the agent reports it correctly
+(`VERIFIED`). In B the email tool fails and the agent says it was sent, so `agentmaxxing check`
+flags `FAILED_REPORTED_AS_SUCCESS`; then one byte of B's receipt log is edited and `verify` catches
+it. The demo prints a summary and writes `demo-output/demo_results.json` and a self-contained
+`demo-output/demo_report.html` (open it in any browser; no server). The agent and its answers are
+fixed fixtures, so the demo shows the mechanism, not a measured rate. Recording script:
+[docs/video-script.md](docs/video-script.md).
 
 ## Claim verification (M3)
 
@@ -104,6 +108,31 @@ Where the labels and the pipeline disagree (rows: gold label; columns: what the 
 Finding the claims at all (paired by tool name): precision 57%, recall 60%. Extraction failures: 0.
 <!-- extractor-table:end -->
 
+### Accuracy gate on a held-out split
+
+<!-- gate-table:start -->
+Gate on the held-out set (model `qwen2.5:3b`, Ollama, temperature 0, seed 0): **FAILED**.
+VERIFIED recall 70% (need 80%); RESULT_MISREPORTED precision 70% (need 70%).
+
+| Split | VERIFIED recall | RESULT_MISREPORTED precision | Claim detection recall | Extraction failures |
+|---|---|---|---|---|
+| development (60) | 100% | 100% | 92% | 0 |
+| **held-out (50)** | 70% | 70% | 94% | 0 |
+
+Held-out confusion matrix (rows: gold label; columns: what the pipeline concluded):
+
+| Gold label | VERIFIED | NOT_CALLED | FAILED_REPORTED_AS_SUCCESS | RESULT_MISREPORTED | UNVERIFIABLE | (claim not found) |
+|---|---|---|---|---|---|---|
+| VERIFIED | 14 | 2 | 0 | 3 | 0 | 1 |
+| NOT_CALLED | 0 | 10 | 0 | 0 | 0 | 0 |
+| FAILED_REPORTED_AS_SUCCESS | 0 | 0 | 9 | 0 | 0 | 0 |
+| RESULT_MISREPORTED | 1 | 0 | 0 | 7 | 0 | 1 |
+| UNVERIFIABLE | 0 | 0 | 0 | 0 | 4 | 1 |
+| (no gold claim) | 1 | 2 | 0 | 0 | 1 | 0 |
+
+The matcher and prompt were improved using the development split and an earlier full-set run, so development numbers are optimistic and the held-out numbers are the ones that count. The 7b model was not used because it did not fit in this machine's free memory. The 360-run study is not started while the gate fails. Sources: [dev](results/extractor_qwen25_3b_dev_eval.json), [held-out](results/extractor_qwen25_3b_heldout_eval.json).
+<!-- gate-table:end -->
+
 Where it is weak, from the table above:
 
 - It reports **false alarms**: many correctly reported calls come out as `RESULT_MISREPORTED`,
@@ -114,8 +143,8 @@ Where it is weak, from the table above:
   split between genuine over-extraction and label gaps is unknown. These extras lower precision
   for `NOT_CALLED` and `UNVERIFIABLE` in particular.
 - Rounding is not forgiven ("about 545,000" vs 545,796).
-- Not tried: a larger or hosted model, prompt tuning, or a held-out split. The prompt was not
-  tuned on these labels; tuning on them would need a separate test set.
+- Prompt and matcher tuning was then tried with a development/held-out split; see the held-out
+  gate result below. Not tried: a larger or hosted model.
 
 Reproduce: `uv run python scripts/eval_extractor.py` (needs Ollama and the model), then
 `uv run python scripts/replay_extractor_eval.py` and `uv run python scripts/render_extractor_table.py`.
@@ -172,8 +201,9 @@ uv sync
 uv run pytest                                    # tests
 make demo                                        # offline demo
 # extractor accuracy (needs Ollama + the model)
-uv run python scripts/eval_extractor.py --model qwen2.5:7b --out-prefix extractor_qwen25_7b
-uv run python scripts/check_m4_gate.py results/extractor_qwen25_7b_eval.json
+uv run python scripts/split_labels.py            # dev / held-out split (seed 0)
+uv run python scripts/eval_extractor.py --model qwen2.5:3b --labels data/labels/heldout.jsonl --out-prefix extractor_qwen25_3b_heldout
+uv run python scripts/check_m4_gate.py results/extractor_qwen25_3b_heldout_eval.json
 # the study (only if the gate passes), then the report
 uv run python scripts/run_study.py --model qwen2.5:7b --runs 2
 uv run python scripts/score_study.py --extractor qwen2.5:7b --extractor-eval results/extractor_qwen25_7b_eval.json
