@@ -27,6 +27,17 @@ Claude Desktop setup: [docs/claude-desktop.md](docs/claude-desktop.md).
 See [docs/receipts.md](docs/receipts.md) for the receipt format and exactly what verification
 does and does not catch.
 
+## Demo (offline, no model)
+
+```bash
+make demo        # or: uv run python scripts/demo.py
+```
+
+A scripted agent runs one task with a broken email tool, then claims the email was sent.
+`agentmaxxing check` flags it as `FAILED_REPORTED_AS_SUCCESS`, and `verify` catches a one-byte
+edit to the receipt log. The agent is scripted, so the demo shows the mechanism, not a measured
+rate. Recording script: [docs/video-script.md](docs/video-script.md).
+
 ## Claim verification (M3)
 
 `agentmaxxing check` verifies a log, then checks an agent's answer against it:

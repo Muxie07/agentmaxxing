@@ -9,7 +9,7 @@ lint:
 	uv run mypy
 
 demo:
-	@echo "make demo is built in M5; not implemented yet." && exit 1
+	uv run python scripts/demo.py
 
 study:
 	@echo "make study is built in M4; not implemented yet." && exit 1

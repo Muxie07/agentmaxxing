@@ -110,3 +110,16 @@ DEVIATIONS: Steps run out of order: Step 3 before Steps 1/2, because loading qwe
 KNOWN GAPS: Never run against a real Ollama: the 11 tests use a fake HTTP opener. Whether qwen2.5:7b emits well-formed tool calls is unknown until the Step 4 smoke test. A model that replies in text without calling a tool is recorded as such, not retried.
 NEEDS MUFEED: Free about 6 GB of RAM and run scripts\run_step1.ps1 (Step 1) from a normal PowerShell window; steps 2 and 4 depend on its gate result.
 ```
+
+## STEP 6 (docs/HANDOFF_M4_M5.md): Demo (M5)
+
+```
+STEP: 6 Demo (M5)
+STATUS: partial (demo, CI test and video script done; the video script's last beat refers to the README results table and chart, which do not exist until Steps 1, 4 and 5 run)
+COMMIT: see `git log -1` (commit message: "demo: offline make demo, CI test and 90-second video script")
+TESTS: 104/104 (`uv run pytest`; 1 new, tests/test_demo.py, which runs the demo and asserts it finishes in under 30 s); ruff, ruff format, mypy --strict: clean
+NUMBERS: none claimed. Demo wall time was about 1.5 s on this machine (observed once with `time`, not stored in results/).
+DEVIATIONS: Done before Steps 1/2/4/5 because they are blocked on RAM for qwen2.5:7b (Ollama: "model requires more system memory (5.5 GiB) than is available (5.1 GiB)"). The demo's tamper changes the error code 500 -> 400 in the stored result (a hash-mismatch case) rather than an arbitrary byte, so the output is meaningful; it is still a one-byte edit.
+KNOWN GAPS: The agent in the demo is scripted and its transcript is written to say the call succeeded, so the demo shows the check mechanism, not how often real models do this. It uses the structured extractor (exact), not the weaker natural-language one. CI has never run.
+NEEDS MUFEED: Free about 6 GB RAM and run scripts\run_step1.ps1, then say "continue the handoff" for Steps 2, 4 and 5. Record the video from docs/video-script.md after the README has its results table.
+```
