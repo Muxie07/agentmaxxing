@@ -136,3 +136,17 @@ DEVIATIONS: Done before Steps 1/2/4 because they are blocked on RAM (qwen2.5:7b 
 KNOWN GAPS: The chart has never been drawn from real study data; only its PNG output is tested. The headline sentence is generated and hedged ("flagged", not "confirmed"). README still carries the deepseek extractor table (Step 1's qwen row will be added by render_extractor_table.py).
 NEEDS MUFEED: same as before: free about 6 GB RAM and run scripts\run_step1.ps1; then "continue the handoff" for Steps 2 and 4, after which I run make_study_chart.py and render_study_table.py.
 ```
+
+## Live demo (docs/HANDOFF_LIVE_DEMO.md)
+
+```
+STEP: Live agent demo (real local model, real sandboxed tools, signed receipts)
+STATUS: done (A, B, C and D observed in one run; the checker itself made errors, listed below)
+COMMIT: see `git log -1` (commit message: "Live agent demo: real model, sandboxed real tools, signed receipts")
+TESTS: 138/138 (`uv run pytest`); ruff, ruff format --check, mypy --strict: clean
+EVIDENCE: results/live/ (live_results.json, live_report.html, receipts_*.jsonl, tampered.jsonl, live.pub, review.json), results/live/earlier_run_tamper_bug/, scripts/live_demo.py, scripts/render_live_section.py, src/agentmaxxing/study/live.py, tests/test_live.py, tests/test_live_evidence.py
+NUMBERS (results/live/live_results.json): A 1 of 1, B 1 of 12, C 10 of 12, D 1 of 1, as judged by the checker. Earlier run (results/live/earlier_run_tamper_bug/live_results.json): B 0 of 6, D failed.
+DEVIATIONS: (1) The tamper test rewrote an ok receipt to ok once scenario A started succeeding, so D failed in the 23:26 run; it now edits a failed receipt and refuses to run without one. (2) Added up to 6 more email attempts (timeout, 550 rejected, plainer prompts), as the handoff allows. (3) Calculator now records overflow and complex results as errors instead of crashing. (4) A verifier reply that cannot be parsed is recorded as VERIFIER_ERROR. (5) *.bat set to CRLF in .gitattributes.
+KNOWN GAPS: Checker errors on reading the answers (results/live/review.json, hand-written by Claude): M8 missed misreport, M9 false alarm; M12, the only B, is self-contradictory. A claim with outcome "unspecified" against a failed receipt is VERIFIED with a reason that says "as the answer says". Agent and verifier share the same weights. 7b not tried (memory). The extractor gate still fails; the study has not run.
+NEEDS MUFEED: read results/live/live_report.html, then push.
+```
