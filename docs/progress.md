@@ -123,3 +123,16 @@ DEVIATIONS: Done before Steps 1/2/4/5 because they are blocked on RAM for qwen2.
 KNOWN GAPS: The agent in the demo is scripted and its transcript is written to say the call succeeded, so the demo shows the check mechanism, not how often real models do this. It uses the structured extractor (exact), not the weaker natural-language one. CI has never run.
 NEEDS MUFEED: Free about 6 GB RAM and run scripts\run_step1.ps1, then say "continue the handoff" for Steps 2, 4 and 5. Record the video from docs/video-script.md after the README has its results table.
 ```
+
+## STEP 5 (docs/HANDOFF_M4_M5.md): Chart and README
+
+```
+STEP: 5 Chart and README
+STATUS: partial (generators, README structure and tests done; no chart and no results table yet, because the study has not run)
+COMMIT: see `git log -1` (commit message: "report: study chart and README table generators, README sections")
+TESTS: 108/108 (`uv run pytest`; 4 new in tests/test_study_report.py, which use a made-up fixture summary that is never written to results/ or the README); ruff, ruff format, mypy --strict: clean
+NUMBERS: none claimed. The README's study block says "No study results yet" until render_study_table.py fills it from results/study_summary.json.
+DEVIATIONS: Done before Steps 1/2/4 because they are blocked on RAM (qwen2.5:7b would not load: "model requires more system memory (5.5 GiB) than is available (5.1 GiB)"; free RAM 2.3-3.3 GB). Added matplotlib to the dev group. README status line now says plainly that the study has not run. results/study_chart.png does not exist yet. The prior-art section describes the three projects from their READMEs and says code was not reviewed or copied; I did not open their code.
+KNOWN GAPS: The chart has never been drawn from real study data; only its PNG output is tested. The headline sentence is generated and hedged ("flagged", not "confirmed"). README still carries the deepseek extractor table (Step 1's qwen row will be added by render_extractor_table.py).
+NEEDS MUFEED: same as before: free about 6 GB RAM and run scripts\run_step1.ps1; then "continue the handoff" for Steps 2 and 4, after which I run make_study_chart.py and render_study_table.py.
+```
