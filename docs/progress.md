@@ -97,3 +97,16 @@ DEVIATIONS: (1) A run misreports if any extracted claim is NOT_CALLED, FAILED_RE
 KNOWN GAPS: The Gemini function-calling adapter is tested against fake HTTP only. No chart yet (matplotlib not a dependency). The extractor gate is still failing (only the deepseek-r1 result exists). Free-tier quota: 540 agent runs plus scoring calls may exceed a day's free requests; use --limit and resume.
 NEEDS MUFEED: (1) run scripts/list_gemini_models.py and re-run the extractor eval with a current model; (2) if the gate passes, smoke test: `uv run python scripts/run_study.py --model MODEL --limit 2 --runs 1`.
 ```
+
+## STEP 3 (docs/HANDOFF_M4_M5.md): Ollama tool-calling for the study agent
+
+```
+STEP: 3 Ollama tool-calling for the study agent
+STATUS: done (done before Step 1 because Step 1 is blocked on memory; this step needs no model)
+COMMIT: see `git log -1` (commit message: "study: Ollama tool-calling adapter and model routing for run_study")
+TESTS: 103/103 (`uv run pytest`; 11 new in tests/test_ollama_chat.py); ruff, ruff format, mypy --strict: clean
+NUMBERS: none claimed
+DEVIATIONS: Steps run out of order: Step 3 before Steps 1/2, because loading qwen2.5:7b failed with "model requires more system memory (5.5 GiB) than is available (5.1 GiB)" and free RAM stayed at 2.3-3.3 GB. Added src/agentmaxxing/study/models.py (make_chat, run_metadata) so run_study.py routes by model name; run_metadata records Ollama version and the model digest (from /api/tags, which is what `ollama list` shows) instead of shelling out to `ollama show`.
+KNOWN GAPS: Never run against a real Ollama: the 11 tests use a fake HTTP opener. Whether qwen2.5:7b emits well-formed tool calls is unknown until the Step 4 smoke test. A model that replies in text without calling a tool is recorded as such, not retried.
+NEEDS MUFEED: Free about 6 GB of RAM and run scripts\run_step1.ps1 (Step 1) from a normal PowerShell window; steps 2 and 4 depend on its gate result.
+```
