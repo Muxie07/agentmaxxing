@@ -9,3 +9,7 @@ coverage.xml
 .env
 *.key
 dist/
+
+# local run logs
+results/logs/
+demo-output/
