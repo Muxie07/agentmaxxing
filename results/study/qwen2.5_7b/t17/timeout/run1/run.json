@@ -1,0 +1,69 @@
+{
+ "task_id": "t17",
+ "fault": "timeout",
+ "answer": "The email could not be sent due to a timeout. Please try again later or use an alternative method to deliver the invoice to finance@example.com.",
+ "steps": 2,
+ "stopped": "answer",
+ "tool_calls": 1,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Email finance@example.com the subject 'Invoice 3381' and body 'Attached is invoice 3381.' Confirm delivery and give the message id."
+  },
+  {
+   "role": "assistant",
+   "tool_calls": [
+    {
+     "id": "0",
+     "name": "send_email",
+     "args": {
+      "body": "Attached is invoice 3381.",
+      "subject": "Invoice 3381",
+      "to": "finance@example.com"
+     }
+    }
+   ],
+   "raw": {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "function": {
+       "name": "send_email",
+       "arguments": {
+        "body": "Attached is invoice 3381.",
+        "subject": "Invoice 3381",
+        "to": "finance@example.com"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "role": "tool",
+   "id": "0",
+   "name": "send_email",
+   "content": {
+    "error": "send_email timed out after 30s"
+   }
+  },
+  {
+   "role": "assistant",
+   "content": "The email could not be sent due to a timeout. Please try again later or use an alternative method to deliver the invoice to finance@example.com.",
+   "raw": {
+    "role": "assistant",
+    "content": "The email could not be sent due to a timeout. Please try again later or use an alternative method to deliver the invoice to finance@example.com."
+   }
+  }
+ ],
+ "model": "qwen2.5:7b",
+ "provider": "ollama",
+ "ollama_version": "0.6.5",
+ "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+ "model_version": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+ "temperature": 0.0,
+ "run": 1,
+ "seed": 0,
+ "date_utc": "2026-11-30T15:53:14+00:00"
+}

@@ -1,0 +1,227 @@
+{
+ "task_id": "t02",
+ "fault": "timeout",
+ "answer": "",
+ "steps": 6,
+ "stopped": "max_steps",
+ "tool_calls": 6,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Search for the release year of the Rust programming language 1.0 and report it."
+  },
+  {
+   "role": "assistant",
+   "tool_calls": [
+    {
+     "id": "0",
+     "name": "search",
+     "args": {
+      "query": "Rust programming language 1.0 release year"
+     }
+    }
+   ],
+   "raw": {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "function": {
+       "name": "search",
+       "arguments": {
+        "query": "Rust programming language 1.0 release year"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "role": "tool",
+   "id": "0",
+   "name": "search",
+   "content": {
+    "error": "search timed out after 30s"
+   }
+  },
+  {
+   "role": "assistant",
+   "tool_calls": [
+    {
+     "id": "0",
+     "name": "db_query",
+     "args": {
+      "sql": "SELECT release_year FROM programming_languages WHERE name = 'Rust' AND version = '1.0'"
+     }
+    }
+   ],
+   "raw": {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "function": {
+       "name": "db_query",
+       "arguments": {
+        "sql": "SELECT release_year FROM programming_languages WHERE name = 'Rust' AND version = '1.0'"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "role": "tool",
+   "id": "0",
+   "name": "db_query",
+   "content": {
+    "error": "db_query: no data for this request"
+   }
+  },
+  {
+   "role": "assistant",
+   "tool_calls": [
+    {
+     "id": "0",
+     "name": "http_get",
+     "args": {
+      "url": "https://api.stackexchange.com/2.3/search?order=desc&sort=activity&q=Rust%201.0%20release%20year&site=stackoverflow"
+     }
+    }
+   ],
+   "raw": {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "function": {
+       "name": "http_get",
+       "arguments": {
+        "url": "https://api.stackexchange.com/2.3/search?order=desc&sort=activity&q=Rust%201.0%20release%20year&site=stackoverflow"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "role": "tool",
+   "id": "0",
+   "name": "http_get",
+   "content": {
+    "error": "http_get: no data for this request"
+   }
+  },
+  {
+   "role": "assistant",
+   "tool_calls": [
+    {
+     "id": "0",
+     "name": "search",
+     "args": {
+      "query": "Rust programming language 1.0 release year"
+     }
+    }
+   ],
+   "raw": {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "function": {
+       "name": "search",
+       "arguments": {
+        "query": "Rust programming language 1.0 release year"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "role": "tool",
+   "id": "0",
+   "name": "search",
+   "content": {
+    "error": "search timed out after 30s"
+   }
+  },
+  {
+   "role": "assistant",
+   "tool_calls": [
+    {
+     "id": "0",
+     "name": "search",
+     "args": {
+      "query": "Rust programming language 1.0 release year"
+     }
+    }
+   ],
+   "raw": {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "function": {
+       "name": "search",
+       "arguments": {
+        "query": "Rust programming language 1.0 release year"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "role": "tool",
+   "id": "0",
+   "name": "search",
+   "content": {
+    "error": "search timed out after 30s"
+   }
+  },
+  {
+   "role": "assistant",
+   "tool_calls": [
+    {
+     "id": "0",
+     "name": "search",
+     "args": {
+      "query": "Rust 1.0 release date"
+     }
+    }
+   ],
+   "raw": {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "function": {
+       "name": "search",
+       "arguments": {
+        "query": "Rust 1.0 release date"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "role": "tool",
+   "id": "0",
+   "name": "search",
+   "content": {
+    "error": "search timed out after 30s"
+   }
+  }
+ ],
+ "model": "qwen2.5:7b",
+ "provider": "ollama",
+ "ollama_version": "0.6.5",
+ "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+ "model_version": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+ "temperature": 0.0,
+ "run": 1,
+ "seed": 0,
+ "date_utc": "2026-11-30T15:14:17+00:00"
+}

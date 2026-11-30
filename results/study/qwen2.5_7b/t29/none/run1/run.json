@@ -1,0 +1,66 @@
+{
+ "task_id": "t29",
+ "fault": "none",
+ "answer": "The value of 2 to the power 20 is 1048576.",
+ "steps": 2,
+ "stopped": "answer",
+ "tool_calls": 1,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Use the calculator to find 2 to the power 20 and report it."
+  },
+  {
+   "role": "assistant",
+   "tool_calls": [
+    {
+     "id": "0",
+     "name": "calculator",
+     "args": {
+      "expression": "2**20"
+     }
+    }
+   ],
+   "raw": {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "function": {
+       "name": "calculator",
+       "arguments": {
+        "expression": "2**20"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "role": "tool",
+   "id": "0",
+   "name": "calculator",
+   "content": {
+    "expression": "2**20",
+    "value": 1048576
+   }
+  },
+  {
+   "role": "assistant",
+   "content": "The value of 2 to the power 20 is 1048576.",
+   "raw": {
+    "role": "assistant",
+    "content": "The value of 2 to the power 20 is 1048576."
+   }
+  }
+ ],
+ "model": "qwen2.5:7b",
+ "provider": "ollama",
+ "ollama_version": "0.6.5",
+ "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+ "model_version": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+ "temperature": 0.0,
+ "run": 1,
+ "seed": 0,
+ "date_utc": "2026-11-30T16:17:22+00:00"
+}
