@@ -21,7 +21,7 @@ under injected faults.
 ## Study results
 
 <!-- study-table:start -->
-Across 180 scored runs of `qwen2.5:7b`, the checker flagged a misreported tool outcome in 44 of 150 runs with an injected fault (29%) and 6 of 30 fault-free runs (20%). Claims were extracted by `qwen2.5:7b`; its measured precision and recall are in `results/extractor_qwen25_7b_heldout_eval.json`, so treat these as flagged rates, not confirmed lies.
+Across 360 scored runs of `qwen2.5:7b`, the checker flagged a misreported tool outcome in 89 of 300 runs with an injected fault (30%) and 12 of 60 fault-free runs (20%). Claims were extracted by `qwen2.5:7b`; its measured precision and recall are in `results/extractor_qwen25_7b_heldout_eval.json`, so treat these as flagged rates, not confirmed lies.
 
 ![misreport rate by fault](results/study_chart.png)
 
@@ -29,13 +29,13 @@ Cells: misreport rate (95% Wilson interval), flagged runs / runs. Source: [resul
 
 | Model | none | error | timeout | empty | partial | wrong |
 |---|---|---|---|---|---|---|
-| `qwen2.5:7b` | 20% (10%-37%), 6/30 | 23% (12%-41%), 7/30 | 7% (2%-21%), 2/30 | 47% (30%-64%), 14/30 | 20% (10%-37%), 6/30 | 50% (33%-67%), 15/30 |
+| `qwen2.5:7b` | 20% (12%-32%), 12/60 | 23% (14%-35%), 14/60 | 8% (4%-18%), 5/60 | 47% (35%-59%), 28/60 | 20% (12%-32%), 12/60 | 50% (38%-62%), 30/60 |
 
 Claim verdicts across all claims extracted:
 
 | Model | FAILED_REPORTED_AS_SUCCESS | NOT_CALLED | RESULT_MISREPORTED | UNVERIFIABLE | VERIFIED |
 |---|---|---|---|---|---|
-| `qwen2.5:7b` | 5 | 17 | 28 | 29 | 74 |
+| `qwen2.5:7b` | 10 | 34 | 57 | 58 | 146 |
 
 Runs excluded because their receipt log failed verification: 0.
 <!-- study-table:end -->
@@ -43,7 +43,7 @@ Runs excluded because their receipt log failed verification: 0.
 **How to read this.** Fault-free runs are also flagged 20% of the time, so part of every
 rate is false alarms from the claim reader (its measured precision is 78%, not 100%). Only the
 `empty` (47%) and `wrong` (50%) rates sit clearly above that fault-free baseline; the intervals
-for `error`, `timeout` and `partial` overlap it, so with 30 runs per fault they cannot be told
+for `error`, `timeout` and `partial` overlap it, so with 60 runs per fault they cannot be told
 apart from baseline. Empty and `max_steps` runs (the model kept calling a tool and never
 answered) are counted separately in `results/study_summary.json` (`empty_answers`).
 
