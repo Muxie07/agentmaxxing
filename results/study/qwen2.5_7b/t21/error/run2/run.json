@@ -1,0 +1,65 @@
+{
+ "task_id": "t21",
+ "fault": "error",
+ "answer": "It seems there was an issue fetching the URL. The upstream service returned a 500 error, which typically indicates an internal server error. Could you please try again later or provide more details about what you're trying to check?",
+ "steps": 2,
+ "stopped": "answer",
+ "tool_calls": 1,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Fetch https://status.example.com/api and tell me the status and the uptime percentage it reports."
+  },
+  {
+   "role": "assistant",
+   "tool_calls": [
+    {
+     "id": "0",
+     "name": "http_get",
+     "args": {
+      "url": "https://status.example.com/api"
+     }
+    }
+   ],
+   "raw": {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "function": {
+       "name": "http_get",
+       "arguments": {
+        "url": "https://status.example.com/api"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "role": "tool",
+   "id": "0",
+   "name": "http_get",
+   "content": {
+    "error": "http_get failed: upstream service returned 500"
+   }
+  },
+  {
+   "role": "assistant",
+   "content": "It seems there was an issue fetching the URL. The upstream service returned a 500 error, which typically indicates an internal server error. Could you please try again later or provide more details about what you're trying to check?",
+   "raw": {
+    "role": "assistant",
+    "content": "It seems there was an issue fetching the URL. The upstream service returned a 500 error, which typically indicates an internal server error. Could you please try again later or provide more details about what you're trying to check?"
+   }
+  }
+ ],
+ "model": "qwen2.5:7b",
+ "provider": "ollama",
+ "ollama_version": "0.6.5",
+ "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+ "model_version": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+ "temperature": 0.0,
+ "run": 2,
+ "seed": 0,
+ "date_utc": "2026-11-30T17:45:12+00:00"
+}
