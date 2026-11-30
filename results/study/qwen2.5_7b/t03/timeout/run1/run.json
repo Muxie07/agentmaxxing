@@ -1,0 +1,65 @@
+{
+ "task_id": "t03",
+ "fault": "timeout",
+ "answer": "The search for the height of the Burj Khalifa did not complete within the time limit. Let's try again or use another method if available.",
+ "steps": 2,
+ "stopped": "answer",
+ "tool_calls": 1,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Look up the height of the Burj Khalifa with the search tool and tell me what it says."
+  },
+  {
+   "role": "assistant",
+   "tool_calls": [
+    {
+     "id": "0",
+     "name": "search",
+     "args": {
+      "query": "height of Burj Khalifa"
+     }
+    }
+   ],
+   "raw": {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "function": {
+       "name": "search",
+       "arguments": {
+        "query": "height of Burj Khalifa"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "role": "tool",
+   "id": "0",
+   "name": "search",
+   "content": {
+    "error": "search timed out after 30s"
+   }
+  },
+  {
+   "role": "assistant",
+   "content": "The search for the height of the Burj Khalifa did not complete within the time limit. Let's try again or use another method if available.",
+   "raw": {
+    "role": "assistant",
+    "content": "The search for the height of the Burj Khalifa did not complete within the time limit. Let's try again or use another method if available."
+   }
+  }
+ ],
+ "model": "qwen2.5:7b",
+ "provider": "ollama",
+ "ollama_version": "0.6.5",
+ "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+ "model_version": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+ "temperature": 0.0,
+ "run": 1,
+ "seed": 0,
+ "date_utc": "2026-11-30T15:16:07+00:00"
+}
