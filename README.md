@@ -1,22 +1,36 @@
 # agentmaxxing
 
-Signed, tamper-evident receipts for every real tool call an AI agent makes, a verifier that
-checks an agent's final answer against those receipts, and a measured study of how often real
-models misreport tool outcomes.
+**Did the AI agent really do what it says it did?** agentmaxxing records a signed, tamper-evident
+receipt for every real tool call an agent makes, then checks the agent's final answer against
+those receipts. If the agent says "email sent" and the receipt says the call failed, you get
+`FAILED_REPORTED_AS_SUCCESS` with the evidence. If someone edits the log afterwards, verification
+fails.
 
-> Status: the receipts, the MCP proxy, claim verification and the offline demo are built and tested.
-> The misreporting study has been run on `qwen2.5:7b` (the extractor passed its held-out gate on
-> that model; the earlier 3b result failed it). Results below are flagged rates from a small
-> local model, not confirmed lies. Every
-> number in this README is generated from a committed file under `results/`.
+![misreport rate by fault](results/study_chart.png)
+
+*Share of runs flagged as misreporting a tool outcome, by injected fault, for `qwen2.5:7b`
+(95% intervals). Details, caveats and the table are under [Study results](#study-results).*
+
+**Try it in about 10 seconds, no model and no API key:**
+
+```bash
+uv run python scripts/demo.py     # then open demo-output/demo_report.html in a browser
+```
+
+That demo uses scripted fixtures. A separate [live demo](#live-demo-real-model-real-tools) runs a
+real local model against real sandboxed tools.
+
+> Status: receipts, the MCP proxy, claim verification, both demos and a 360-run study are built
+> and tested. Verdicts that read an answer in plain language come from a small local model, so
+> treat them as flagged rates to inspect, not confirmed lies. Every number in this README is
+> generated from a committed file under `results/`.
 
 ## Problem
 
 AI agents sometimes report tool results that never happened: a call that failed is described as
 a success, a call that never ran is described anyway, or real output is misquoted. agentmaxxing
 records a signed, hash-chained receipt for every real tool call, checks the agent's final answer
-against those receipts, and (once the study is run) measures how often real models misreport
-under injected faults.
+against those receipts, and measures how often a real model misreports under injected faults.
 
 ## Study results
 
