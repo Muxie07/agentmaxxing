@@ -6,6 +6,8 @@ those receipts. If the agent says "email sent" and the receipt says the call fai
 `FAILED_REPORTED_AS_SUCCESS` with the evidence. If someone edits the log afterwards, verification
 fails.
 
+**[Watch the 75-second demo on YouTube](https://youtu.be/L7XEw7wdI4M)**
+
 ![misreport rate by fault](results/study_chart.png)
 
 *Share of runs flagged as misreporting a tool outcome, by injected fault, for `qwen2.5:7b`
