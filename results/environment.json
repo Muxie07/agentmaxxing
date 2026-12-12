@@ -1,0 +1,54 @@
+{
+  "date_utc": "2026-12-10T13:16:36+00:00",
+  "os": {
+    "name": "Microsoft Windows 11 Home Single Language",
+    "version_build": "10.0.26300 N/A Build 26300",
+    "system_type": "x64-based PC"
+  },
+  "cpu": [
+    {
+      "model": "AMD Ryzen 7 5800HS with Radeon Graphics",
+      "cores": 8,
+      "threads": 16,
+      "max_clock_mhz": 3201
+    }
+  ],
+  "ram_total": "15,775 MB",
+  "gpu": [
+    {
+      "name": "AMD Radeon(TM) Graphics",
+      "vram": "0.5 GiB (WMI AdapterRAM; capped at 4 GiB, and shared memory for integrated GPUs)",
+      "driver": "31.0.12044.62001",
+      "source": "Win32_VideoController"
+    }
+  ],
+  "python": "3.12.10",
+  "ollama_version": "0.6.5",
+  "models": {
+    "qwen2.5:7b": {
+      "installed": true,
+      "parameters": "7.6B",
+      "quantization": "Q4_K_M",
+      "context_length": "32768",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "ollama_show": "Model\n    architecture        qwen2     \n    parameters          7.6B      \n    context length      32768     \n    embedding length    3584      \n    quantization        Q4_K_M    \n\n  Capabilities\n    completion    \n    tools         \n\n  System\n    You are Qwen, created by Alibaba Cloud. You are a helpful assistant.    \n\n  License\n    Apache License               \n    Version 2.0, January 2004"
+    },
+    "qwen2.5:3b": {
+      "installed": true,
+      "parameters": "3.1B",
+      "quantization": "Q4_K_M",
+      "context_length": "32768",
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "ollama_show": "Model\n    architecture        qwen2     \n    parameters          3.1B      \n    context length      32768     \n    embedding length    2048      \n    quantization        Q4_K_M    \n\n  Capabilities\n    completion    \n    tools         \n\n  System\n    You are Qwen, created by Alibaba Cloud. You are a helpful assistant.    \n\n  License\n    Qwen RESEARCH LICENSE AGREEMENT                                     \n    Qwen RESEARCH LICENSE AGREEMENT Release Date: September 19, 2024"
+    },
+    "llama3.1:8b": {
+      "installed": true,
+      "parameters": "8.0B",
+      "quantization": "Q4_K_M",
+      "context_length": "131072",
+      "digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+      "ollama_show": "Model\n    architecture        llama     \n    parameters          8.0B      \n    context length      131072    \n    embedding length    4096      \n    quantization        Q4_K_M    \n\n  Capabilities\n    completion    \n    tools         \n\n  Parameters\n    stop    \"<|start_header_id|>\"    \n    stop    \"<|end_header_id|>\"      \n    stop    \"<|eot_id|>\"             \n\n  License\n    LLAMA 3.1 COMMUNITY LICENSE AGREEMENT            \n    Llama 3.1 Version Release Date: July 23, 2024"
+    }
+  },
+  "sources": "systeminfo (selected fields only), Get-CimInstance Win32_Processor and Win32_VideoController, nvidia-smi if present, ollama show, Ollama /api/tags"
+}

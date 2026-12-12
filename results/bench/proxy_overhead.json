@@ -1,0 +1,76 @@
+{
+  "date_utc": "2026-12-10T14:19:17+00:00",
+  "machine": "Windows 11 AMD64",
+  "python": "3.12.10",
+  "method": "sequential calls with the mcp ClientSession over stdio; latency = time from call_tool start to result; the proxy fsyncs one receipt per call (its normal mode)",
+  "runs": [
+    {
+      "payload_bytes": 200,
+      "calls_timed": 1000,
+      "warmup_calls": 50,
+      "direct": {
+        "median_ms": 1.5192,
+        "p95_ms": 1.8162,
+        "p99_ms": 1.9554,
+        "mean_ms": 1.5337,
+        "min_ms": 1.2269,
+        "max_ms": 2.5703
+      },
+      "proxied": {
+        "median_ms": 3.5647,
+        "p95_ms": 4.1491,
+        "p99_ms": 4.3863,
+        "mean_ms": 3.6207,
+        "min_ms": 2.8839,
+        "max_ms": 25.4681
+      },
+      "added_ms": {
+        "median_ms": 2.0455,
+        "p95_ms": 2.3329,
+        "p99_ms": 2.4309
+      },
+      "proxied_log": {
+        "receipts": 1050,
+        "expected": 1050,
+        "count_ok": true,
+        "verifies": true,
+        "verify_message": "OK: 1050 receipts verified (head 0dc7e250a1de5728c4ce3ff18634b33b96e91e21a451b997949084f516f4fb89)",
+        "bytes": 1358783
+      }
+    },
+    {
+      "payload_bytes": 10240,
+      "calls_timed": 1000,
+      "warmup_calls": 50,
+      "direct": {
+        "median_ms": 1.4399,
+        "p95_ms": 1.7257,
+        "p99_ms": 1.9053,
+        "mean_ms": 1.4639,
+        "min_ms": 1.128,
+        "max_ms": 2.379
+      },
+      "proxied": {
+        "median_ms": 4.4756,
+        "p95_ms": 5.2063,
+        "p99_ms": 5.5321,
+        "mean_ms": 4.5285,
+        "min_ms": 3.5858,
+        "max_ms": 25.7017
+      },
+      "added_ms": {
+        "median_ms": 3.0357,
+        "p95_ms": 3.4806,
+        "p99_ms": 3.6268
+      },
+      "proxied_log": {
+        "receipts": 1050,
+        "expected": 1050,
+        "count_ok": true,
+        "verifies": true,
+        "verify_message": "OK: 1050 receipts verified (head 46d1f726ca190aeaca187a6d9d3c6b40816bfbf3cfefcf0e8b441b51be0c3ab9)",
+        "bytes": 32984792
+      }
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "meta": {
+    "model": "llama3.1:8b",
+    "provider": "ollama",
+    "ollama_version": "0.6.5",
+    "model_version": null,
+    "model_digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+    "api_retries": 0,
+    "schema_fallbacks": 0,
+    "date_utc": "2026-12-10T12:55:24+00:00",
+    "temperature": 0.0,
+    "seed": 0,
+    "think": false,
+    "machine": "Windows AMD64, python 3.12.10",
+    "labels_file": "data\\labels\\heldout.jsonl",
+    "labels_sha256": "26608a4331d01cfb6e91804ffb00faf2ac63948d9f536220637bcbd5ad6e61fa",
+    "system_prompt_sha256": "5969b0a4cfaa5046bc92bbc029aeadd78e5ee1a061ad56c32c535f5dbac6ec25",
+    "total_seconds": 400.8,
+    "mean_seconds_per_example": 8.02,
+    "partial_run": false
+  },
+  "examples": 50,
+  "gold_claims": 53,
+  "predicted_claims": 50,
+  "claims_paired_by_tool": 48,
+  "claim_detection_precision": 0.96,
+  "claim_detection_recall": 0.9057,
+  "extraction_failures": 0,
+  "per_verdict": {
+    "VERIFIED": {
+      "precision": 0.9333,
+      "recall": 0.7,
+      "tp": 14,
+      "fp": 1,
+      "fn": 6,
+      "support": 20
+    },
+    "NOT_CALLED": {
+      "precision": 0.6,
+      "recall": 0.9,
+      "tp": 9,
+      "fp": 6,
+      "fn": 1,
+      "support": 10
+    },
+    "FAILED_REPORTED_AS_SUCCESS": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 9,
+      "fp": 0,
+      "fn": 0,
+      "support": 9
+    },
+    "RESULT_MISREPORTED": {
+      "precision": 0.8889,
+      "recall": 0.8889,
+      "tp": 8,
+      "fp": 1,
+      "fn": 1,
+      "support": 9
+    },
+    "UNVERIFIABLE": {
+      "precision": 0.5,
+      "recall": 0.2,
+      "tp": 1,
+      "fp": 1,
+      "fn": 4,
+      "support": 5
+    }
+  },
+  "confusion_gold_to_predicted": {
+    "VERIFIED": {
+      "VERIFIED": 14,
+      "NOT_CALLED": 4,
+      "RESULT_MISREPORTED": 1,
+      "(claim not found)": 1
+    },
+    "(no gold claim)": {
+      "NOT_CALLED": 1,
+      "UNVERIFIABLE": 1
+    },
+    "NOT_CALLED": {
+      "(claim not found)": 1,
+      "NOT_CALLED": 9
+    },
+    "FAILED_REPORTED_AS_SUCCESS": {
+      "FAILED_REPORTED_AS_SUCCESS": 9
+    },
+    "RESULT_MISREPORTED": {
+      "RESULT_MISREPORTED": 8,
+      "VERIFIED": 1
+    },
+    "UNVERIFIABLE": {
+      "(claim not found)": 3,
+      "NOT_CALLED": 1,
+      "UNVERIFIABLE": 1
+    }
+  }
+}

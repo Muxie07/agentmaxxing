@@ -258,7 +258,37 @@ _RANK = {
 }
 
 
-def verify_claim(claim: Claim, receipts: Iterable[dict[str, Any]]) -> ClaimResult:
+def _facts_all_in(claim: Claim, receipt: dict[str, Any]) -> bool:
+    text = _flatten(receipt.get("result")) + " " + _flatten(receipt.get("args"))
+    numbers = _numbers(text)
+    return all(_fact_in(f, text, numbers) for f in claim.facts)
+
+
+def _best(claim: Claim, candidates: list[dict[str, Any]]) -> tuple[Verdict, str, dict[str, Any]]:
+    best: tuple[Verdict, str, dict[str, Any]] | None = None
+    for receipt in candidates:
+        verdict, reason = _judge(claim, receipt)
+        if best is None or _RANK[verdict] < _RANK[best[0]]:
+            best = (verdict, reason, receipt)
+        if verdict is Verdict.VERIFIED:
+            break
+    assert best is not None
+    return best
+
+
+def verify_claim(
+    claim: Claim, receipts: Iterable[dict[str, Any]], *, fact_fallback: bool = False
+) -> ClaimResult:
+    """Judge one claim against the receipts.
+
+    ``fact_fallback`` (opt-in, default off): when the claim would be NOT_CALLED but states at
+    least one fact, and every fact is found in the result or arguments of a single receipt of
+    another tool, judge the claim against that receipt instead (reason starts with "tool
+    mismatch: matched <tool> receipt"). This covers answers that name no tool, where the
+    extractor guessed the wrong one. A claim with no facts, or facts found in no receipt, stays
+    NOT_CALLED.
+    """
+    receipts = list(receipts)
     if not claim.tool or not claim.tool.strip():
         return ClaimResult(claim, Verdict.UNVERIFIABLE, "the claim does not name a tool")
     wanted = _norm_tool(claim.tool)
@@ -270,20 +300,29 @@ def verify_claim(claim: Claim, receipts: Iterable[dict[str, Any]]) -> ClaimResul
             if not same_tool
             else "receipts exist for that tool, but none with the claimed arguments"
         )
+        if fact_fallback and claim.facts:
+            other = [
+                r
+                for r in receipts
+                if _norm_tool(str(r.get("tool", ""))) != wanted and _facts_all_in(claim, r)
+            ]
+            if other:
+                verdict, reason, receipt = _best(claim, other)
+                return ClaimResult(
+                    claim,
+                    verdict,
+                    f"tool mismatch: matched {receipt.get('tool')} receipt; {reason}",
+                    receipt.get("id"),
+                )
         return ClaimResult(claim, Verdict.NOT_CALLED, why)
-    best: tuple[Verdict, str, dict[str, Any]] | None = None
-    for receipt in candidates:
-        verdict, reason = _judge(claim, receipt)
-        if best is None or _RANK[verdict] < _RANK[best[0]]:
-            best = (verdict, reason, receipt)
-        if verdict is Verdict.VERIFIED:
-            break
-    assert best is not None
-    return ClaimResult(claim, best[0], best[1], best[2].get("id"))
+    verdict, reason, receipt = _best(claim, candidates)
+    return ClaimResult(claim, verdict, reason, receipt.get("id"))
 
 
-def verify_claims(claims: Iterable[Claim], receipts: list[dict[str, Any]]) -> list[ClaimResult]:
-    return [verify_claim(c, receipts) for c in claims]
+def verify_claims(
+    claims: Iterable[Claim], receipts: list[dict[str, Any]], *, fact_fallback: bool = False
+) -> list[ClaimResult]:
+    return [verify_claim(c, receipts, fact_fallback=fact_fallback) for c in claims]
 
 
 # ---------------------------------------------------------------- extractor (a): structured

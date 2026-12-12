@@ -1,0 +1,138 @@
+{
+  "date_utc": "2026-12-10T13:25:38+00:00",
+  "machine": "Linux 6.8.0-149-generic x86_64",
+  "python": "3.12.16",
+  "seed": 0,
+  "logs": 1000,
+  "receipts_per_log": 100,
+  "untampered_logs_verified_ok": 1000,
+  "expected_line": "edit/delete/swap: the first changed line; insert: the forged line; truncate: the last line; cut_tail: the first missing line (count + 1); wrong_key: line 1",
+  "attacks": {
+    "edit_field": {
+      "attacked_logs": 1000,
+      "detected": 1000,
+      "detection_rate": 1.0,
+      "line_correct": 1000,
+      "line_correct_rate_of_detected": 1.0,
+      "examples_not_detected_or_wrong_line": []
+    },
+    "delete_line": {
+      "attacked_logs": 1000,
+      "detected": 988,
+      "detection_rate": 0.988,
+      "line_correct": 988,
+      "line_correct_rate_of_detected": 1.0,
+      "examples_not_detected_or_wrong_line": [
+        {
+          "expected_line": 100,
+          "reported_line": null,
+          "detected": false,
+          "reason": ""
+        },
+        {
+          "expected_line": 100,
+          "reported_line": null,
+          "detected": false,
+          "reason": ""
+        },
+        {
+          "expected_line": 100,
+          "reported_line": null,
+          "detected": false,
+          "reason": ""
+        },
+        {
+          "expected_line": 100,
+          "reported_line": null,
+          "detected": false,
+          "reason": ""
+        },
+        {
+          "expected_line": 100,
+          "reported_line": null,
+          "detected": false,
+          "reason": ""
+        }
+      ]
+    },
+    "insert_forged": {
+      "attacked_logs": 1000,
+      "detected": 1000,
+      "detection_rate": 1.0,
+      "line_correct": 1000,
+      "line_correct_rate_of_detected": 1.0,
+      "examples_not_detected_or_wrong_line": []
+    },
+    "swap_lines": {
+      "attacked_logs": 1000,
+      "detected": 1000,
+      "detection_rate": 1.0,
+      "line_correct": 1000,
+      "line_correct_rate_of_detected": 1.0,
+      "examples_not_detected_or_wrong_line": []
+    },
+    "truncate_last": {
+      "attacked_logs": 1000,
+      "detected": 1000,
+      "detection_rate": 1.0,
+      "line_correct": 1000,
+      "line_correct_rate_of_detected": 1.0,
+      "examples_not_detected_or_wrong_line": []
+    },
+    "cut_tail": {
+      "attacked_logs": 1000,
+      "detected": 0,
+      "detection_rate": 0.0,
+      "line_correct": 0,
+      "line_correct_rate_of_detected": null,
+      "examples_not_detected_or_wrong_line": [
+        {
+          "expected_line": 96,
+          "reported_line": null,
+          "detected": false,
+          "reason": ""
+        },
+        {
+          "expected_line": 98,
+          "reported_line": null,
+          "detected": false,
+          "reason": ""
+        },
+        {
+          "expected_line": 98,
+          "reported_line": null,
+          "detected": false,
+          "reason": ""
+        },
+        {
+          "expected_line": 92,
+          "reported_line": null,
+          "detected": false,
+          "reason": ""
+        },
+        {
+          "expected_line": 92,
+          "reported_line": null,
+          "detected": false,
+          "reason": ""
+        }
+      ]
+    },
+    "cut_tail_head": {
+      "attacked_logs": 1000,
+      "detected": 1000,
+      "detection_rate": 1.0,
+      "line_correct": 1000,
+      "line_correct_rate_of_detected": 1.0,
+      "examples_not_detected_or_wrong_line": []
+    },
+    "wrong_key": {
+      "attacked_logs": 1000,
+      "detected": 1000,
+      "detection_rate": 1.0,
+      "line_correct": 1000,
+      "line_correct_rate_of_detected": 1.0,
+      "examples_not_detected_or_wrong_line": []
+    }
+  }
+}

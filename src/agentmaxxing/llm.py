@@ -67,6 +67,20 @@ class OllamaClient:
         return content
 
 
+def ollama_digest(model: str, host: str = DEFAULT_HOST) -> str | None:
+    """The digest ``ollama list`` shows for ``model``, or None if Ollama or the model is absent."""
+    try:
+        with urllib.request.urlopen(f"{host.rstrip('/')}/api/tags", timeout=10) as r:  # noqa: S310
+            models = json.load(r).get("models", [])
+    except OSError:
+        return None
+    for entry in models:
+        if model in (entry.get("name"), entry.get("model")):
+            digest = entry.get("digest")
+            return digest if isinstance(digest, str) else None
+    return None
+
+
 # ---------------------------------------------------------------- Gemini
 
 

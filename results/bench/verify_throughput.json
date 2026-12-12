@@ -1,0 +1,65 @@
+{
+  "date_utc": "2026-12-10T14:31:00+00:00",
+  "machine": "Windows 11 AMD64",
+  "python": "3.12.10",
+  "method": "`python -m agentmaxxing verify LOG --pubkey PUB` as a subprocess, wall-clock, 3 runs per size; includes interpreter start-up",
+  "stopped_early": null,
+  "rows": [
+    {
+      "receipts": 1000,
+      "file_bytes": 724361,
+      "bytes_per_receipt": 724.4,
+      "build_seconds": 0.09,
+      "verify_seconds_runs": [
+        0.559,
+        0.497,
+        0.519
+      ],
+      "verify_seconds_median": 0.519,
+      "receipts_per_second": 1926,
+      "cli_output": "OK: 1000 receipts verified (head f2817b3644a9e4532cf1b273f54c8b68f5682b0da511dc7d2fb0ce74958a00d5)"
+    },
+    {
+      "receipts": 10000,
+      "file_bytes": 7264461,
+      "bytes_per_receipt": 726.4,
+      "build_seconds": 1.12,
+      "verify_seconds_runs": [
+        2.275,
+        2.237,
+        1.904
+      ],
+      "verify_seconds_median": 2.237,
+      "receipts_per_second": 4471,
+      "cli_output": "OK: 10000 receipts verified (head 668c270e8e706f0094c8245ace86c31956824f953e4520606a6b645896afcd8b)"
+    },
+    {
+      "receipts": 100000,
+      "file_bytes": 72845461,
+      "bytes_per_receipt": 728.5,
+      "build_seconds": 11.59,
+      "verify_seconds_runs": [
+        18.9,
+        18.077,
+        16.735
+      ],
+      "verify_seconds_median": 18.077,
+      "receipts_per_second": 5532,
+      "cli_output": "OK: 100000 receipts verified (head cc9e466c1414784b5ad65840d517e2f8d9ed11cdc457c298db24e3ba69bd57bc)"
+    },
+    {
+      "receipts": 1000000,
+      "file_bytes": 730455461,
+      "bytes_per_receipt": 730.5,
+      "build_seconds": 106.93,
+      "verify_seconds_runs": [
+        178.2,
+        177.627,
+        165.006
+      ],
+      "verify_seconds_median": 177.627,
+      "receipts_per_second": 5630,
+      "cli_output": "OK: 1000000 receipts verified (head 52cafad886112c7836791702e93b126a3d03a66e060ca176f76c34f7a185b301)"
+    }
+  ]
+}

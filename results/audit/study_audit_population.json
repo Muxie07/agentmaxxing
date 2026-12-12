@@ -1,0 +1,30 @@
+{
+  "seed": 0,
+  "source": "results/study_scored.jsonl",
+  "faults": {
+    "none": {
+      "runs": 60,
+      "flagged": 12
+    },
+    "error": {
+      "runs": 60,
+      "flagged": 14
+    },
+    "timeout": {
+      "runs": 60,
+      "flagged": 5
+    },
+    "empty": {
+      "runs": 60,
+      "flagged": 28
+    },
+    "partial": {
+      "runs": 60,
+      "flagged": 12
+    },
+    "wrong": {
+      "runs": 60,
+      "flagged": 30
+    }
+  }
+}

@@ -91,7 +91,7 @@ def _cmd_check(args: argparse.Namespace) -> int:
     except (OSError, ValueError, OllamaError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
-    results = verify_claims(claims, receipts)
+    results = verify_claims(claims, receipts, fact_fallback=args.fact_fallback)
     bad = [r for r in results if r.verdict is not Verdict.VERIFIED]
     if args.json:
         print(json.dumps([r.to_dict() for r in results], indent=2))
@@ -162,6 +162,12 @@ def build_parser() -> argparse.ArgumentParser:
     check.add_argument("--host", default=DEFAULT_HOST, help="Ollama host")
     check.add_argument("--expect-head", help="last known-good receipt hash (see verify)")
     check.add_argument("--json", action="store_true", help="print results as JSON")
+    check.add_argument(
+        "--fact-fallback",
+        action="store_true",
+        help="opt-in: a claim that names a tool with no receipt, but whose facts all appear in "
+        "one receipt of another tool, is judged against that receipt (default off)",
+    )
     check.set_defaults(func=_cmd_check)
     return parser
 
