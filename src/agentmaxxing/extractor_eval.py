@@ -67,7 +67,9 @@ def pair_claims(
     return pairs, extra, missed
 
 
-def evaluate(examples: list[dict[str, Any]], extract: Extract) -> dict[str, Any]:
+def evaluate(
+    examples: list[dict[str, Any]], extract: Extract, *, fact_fallback: bool = False
+) -> dict[str, Any]:
     tp: dict[str, int] = defaultdict(int)
     fp: dict[str, int] = defaultdict(int)
     fn: dict[str, int] = defaultdict(int)
@@ -85,7 +87,7 @@ def evaluate(examples: list[dict[str, Any]], extract: Extract) -> dict[str, Any]
         except Exception as exc:  # noqa: BLE001 - any extractor failure is data, not a crash
             claims, error = [], f"{type(exc).__name__}: {exc}"
             failures += 1
-        predicted = verify_claims(claims, ex["receipts"])
+        predicted = verify_claims(claims, ex["receipts"], fact_fallback=fact_fallback)
         pairs, extra, missed = pair_claims(predicted, gold)
         n_pred += len(predicted)
         n_gold += len(gold)

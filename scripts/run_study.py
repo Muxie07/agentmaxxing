@@ -40,6 +40,12 @@ def main() -> int:
     parser.add_argument("--limit", type=int, help="only the first N tasks (smoke test)")
     parser.add_argument("--out", default=str(ROOT / "results/study"))
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument(
+        "--request-timeout",
+        type=float,
+        default=600.0,
+        help="seconds to wait for one Ollama reply (default 600)",
+    )
     args = parser.parse_args()
 
     tasks = load_tasks(Path(args.tasks))[: args.limit or None]
@@ -51,7 +57,9 @@ def main() -> int:
         generate(key_prefix)
     key = load_private(key_prefix.with_suffix(".key"))
 
-    chat = make_chat(args.model, seed=args.seed, env_file=ROOT / ".env")
+    chat = make_chat(
+        args.model, seed=args.seed, env_file=ROOT / ".env", timeout=args.request_timeout
+    )
     errors: list[str] = []
     done = skipped = 0
     for task in tasks:

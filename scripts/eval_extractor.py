@@ -23,7 +23,7 @@ from typing import Any
 
 from agentmaxxing.claims import SYSTEM_PROMPT, Claim, extract_nl
 from agentmaxxing.extractor_eval import EvaluationAborted, evaluate, load_examples
-from agentmaxxing.llm import DEFAULT_HOST, GeminiClient, OllamaClient, make_client
+from agentmaxxing.llm import DEFAULT_HOST, GeminiClient, OllamaClient, make_client, ollama_digest
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -137,6 +137,9 @@ def main() -> int:
         "provider": "gemini" if isinstance(client, GeminiClient) else "ollama",
         "ollama_version": ollama_version(args.host) if isinstance(client, OllamaClient) else None,
         "model_version": client.model_version if isinstance(client, GeminiClient) else None,
+        "model_digest": ollama_digest(args.model, args.host)
+        if isinstance(client, OllamaClient)
+        else None,
         "api_retries": client.retries if isinstance(client, GeminiClient) else 0,
         "schema_fallbacks": client.schema_fallbacks if isinstance(client, GeminiClient) else 0,
         "date_utc": datetime.now(UTC).isoformat(timespec="seconds"),

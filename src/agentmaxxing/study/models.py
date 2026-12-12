@@ -14,11 +14,16 @@ GEMINI_PREFIXES = ("gemini-", "gemma-")
 
 
 def make_chat(
-    model: str, *, seed: int = 0, env_file: str | Path = ".env", host: str = DEFAULT_HOST
+    model: str,
+    *,
+    seed: int = 0,
+    env_file: str | Path = ".env",
+    host: str = DEFAULT_HOST,
+    timeout: float = 600.0,
 ) -> ChatModel:
     if model.startswith(GEMINI_PREFIXES):
         return GeminiChat(GeminiClient(model, env_file=env_file, seed=seed))
-    return OllamaChat(model, host=host, seed=seed)
+    return OllamaChat(model, host=host, seed=seed, timeout=timeout)
 
 
 def run_metadata(chat: ChatModel) -> dict[str, Any]:
@@ -26,6 +31,7 @@ def run_metadata(chat: ChatModel) -> dict[str, Any]:
     if isinstance(chat, OllamaChat):
         return {
             **chat.describe(),
+            "request_timeout_s": chat.timeout,
             "model_version": chat.model_version,
             "temperature": chat.temperature,
         }

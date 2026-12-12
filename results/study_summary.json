@@ -1,4 +1,14 @@
 {
+  "meta": {
+    "extractor": "qwen2.5:7b",
+    "provider": "ollama",
+    "extractor_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "ollama_version": "0.6.5",
+    "system_prompt_sha256": "5969b0a4cfaa5046bc92bbc029aeadd78e5ee1a061ad56c32c535f5dbac6ec25",
+    "temperature": 0.0,
+    "seed": 0,
+    "date_utc": "2026-12-10T13:37:22+00:00"
+  },
   "extractor": "qwen2.5:7b",
   "extractor_eval": "extractor_qwen25_7b_heldout_eval.json",
   "ungated": false,

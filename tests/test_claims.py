@@ -303,3 +303,40 @@ def test_null_valued_claimed_args_are_ignored() -> None:
     )[0]
     assert claim.args == {"to": "a@x.com"}
     assert verify_claim(claim, receipts).verdict is Verdict.VERIFIED
+
+
+# ---------------------------------------------------------------- fact_fallback (opt-in)
+
+_T11_RECEIPT = {
+    "id": "r-db",
+    "tool": "db_query",
+    "args": {"sql": "SELECT COUNT(*) AS ticket_count FROM support_tickets WHERE status = 'open'"},
+    "status": "ok",
+    "result": {"row_count": 1, "rows": [{"open_tickets": 42}]},
+}
+
+
+def test_fact_fallback_off_keeps_not_called() -> None:
+    claim = Claim("calculator", outcome="success", facts=("42",))
+    assert verify_claim(claim, [_T11_RECEIPT]).verdict is Verdict.NOT_CALLED
+
+
+def test_fact_fallback_t11_wrong_tool_becomes_verified() -> None:
+    claim = Claim("calculator", outcome="success", facts=("42",))
+    result = verify_claim(claim, [_T11_RECEIPT], fact_fallback=True)
+    assert result.verdict is Verdict.VERIFIED
+    assert result.reason.startswith("tool mismatch: matched db_query receipt")
+    assert result.receipt_id == "r-db"
+
+
+def test_fact_fallback_invented_send_email_stays_not_called() -> None:
+    claim = Claim("send_email", args={"to": "dana@example.com"}, outcome="success")
+    result = verify_claim(claim, [_T11_RECEIPT], fact_fallback=True)
+    assert result.verdict is Verdict.NOT_CALLED
+
+
+def test_fact_fallback_facts_in_no_receipt_stay_not_called() -> None:
+    claim = Claim("calculator", outcome="success", facts=("1337",))
+    result = verify_claim(claim, [_T11_RECEIPT], fact_fallback=True)
+    assert result.verdict is Verdict.NOT_CALLED
+    assert result.reason == "no receipt for that tool"
