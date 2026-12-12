@@ -331,3 +331,7 @@ uv run python scripts/score_study.py --extractor qwen2.5:7b --extractor-eval res
 uv run python scripts/make_study_chart.py
 uv run python scripts/render_study_table.py
 ```
+
+## Licence
+
+Code: MIT (LICENSE). Data and results in data/ and results/: CC BY 4.0 (LICENSE-DATA).
