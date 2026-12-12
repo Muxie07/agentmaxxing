@@ -1,0 +1,15 @@
+{
+  "date_utc": "2026-12-12T12:49:46+00:00",
+  "items_labelled": 21,
+  "items_blank": 0,
+  "agreements": 20,
+  "percent_agreement": 0.9524,
+  "agreement_ci95": [
+    0.7733,
+    0.9915
+  ],
+  "cohen_kappa": 0.9263,
+  "disagreements_gold_to_human": {
+    "VERIFIED -> RESULT_MISREPORTED": 1
+  }
+}
