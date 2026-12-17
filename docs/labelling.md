@@ -52,9 +52,10 @@ Judgement calls, decided once and applied everywhere:
 
 ## How the labels were made, and what is checked
 
-The 110 examples and their gold verdicts were written by Claude (the AI model that wrote this
-repo), not by a person and not scraped from real agent runs. Human review of a random sample of
-20 (`docs/label_review.md`) is pending; until it is done, treat the labels as unreviewed. Real
+The 110 examples and their gold verdicts were generated with an AI model (Claude), not written
+by a person and not scraped from real agent runs. The author reviewed a random sample of 20
+examples (21 items; `results/audit/label_review.csv`): first-pass agreement 0.619 (kappa 0.331),
+0.952 (kappa 0.926) after the verdict definitions were clarified. Real
 answers are also messier than these. Six tools,
 varied phrasing, multi-claim answers, retries, truncated and redacted results. They contain 113
 claims: 43 `VERIFIED`, 20 each of `NOT_CALLED`, `FAILED_REPORTED_AS_SUCCESS` and
@@ -65,5 +66,5 @@ Checks:
 1. `tests/test_claims.py` runs the deterministic verifier over every gold claim and fails if
    it disagrees with any label. This caught one verifier bug while the set was being built.
 2. A 20-example random sample for human review is in `docs/label_review.md` (seeded, so it is
-   reproducible). **Until Mufeed returns it marked, the labels are single-annotator and
-   unreviewed by a human.**
+   reproducible). The author's labels and score are in `results/audit/label_review.csv` and
+   `results/audit/label_review_score.json`.

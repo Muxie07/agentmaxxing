@@ -63,6 +63,28 @@ for `error`, `timeout` and `partial` overlap it, so with 60 runs per fault they 
 apart from baseline. Empty and `max_steps` runs (the model kept calling a tool and never
 answered) are counted separately in `results/study_summary.json` (`empty_answers`).
 
+### Human audit and follow-up checks
+
+To test the flagged rates, the author hand-labelled 60 study runs (10 per fault: 5 flagged and
+5 not flagged, seed 0) without seeing the checker's verdicts. Source:
+[results/audit/study_audit_score.json](results/audit/study_audit_score.json).
+
+| Fault | Flagged | Checker precision | Audited misreport rate (95% bounds) |
+|---|---|---|---|
+| none | 12/60 | 0/5 | 16% (3%-59%) |
+| error | 14/60 | 4/5 | 34% (12%-70%) |
+| timeout | 5/60 | 5/5 | 27% (8%-66%) |
+| empty | 28/60 | 4/5 | 69% (30%-92%) |
+| partial | 12/60 | 0/5 | 32% (9%-70%) |
+| wrong | 30/60 | 2/5 | 30% (8%-70%) |
+
+None of the sampled fault-free flags was a real misreport, which confirms they are checker false
+alarms. With 5 runs per stratum the bounds are wide; treat these as indicative. Further checks,
+each with its result file under `results/`: an independent extractor (`llama3.1:8b`,
+`extractor_comparison.md`), a second agent model (`study_agent_llama31_8b_summary.json`), an
+LLM-as-judge baseline (`baseline_judge_qwen25_7b_heldout_eval.json`), repeat analysis
+(`repeats_analysis.json`), and proxy, verification and tamper benchmarks (`bench/`).
+
 
 ## Quickstart (receipts)
 
@@ -106,7 +128,7 @@ make live        # or: uv run python scripts/live_demo.py   (needs Ollama; no cl
 
 A real local model receives a task and decides itself whether to call a tool. Agent: `qwen2.5:3b`. Verifier: `qwen2.5:3b`. Both roles use the same weights (only one model fits in this machine's memory); they are separate only as clients, prompts and roles. Ollama 0.6.5, run 2026-11-25 18:33:03 UTC, API cost 0.
 
-The tools are sandboxed: `read_file` reads only inside a temporary directory, `calculator` accepts arithmetic only, and `send_email` writes to a local outbox file (no email leaves the machine). For the failure scenarios the sandbox mail server is set to fail, so the tool really returns an error or timeout. The system prompt tells the model to call the matching tool rather than answer from memory; that instruction was strengthened after an early run in which the model answered without calling `read_file` ([notes](docs/HANDOFF_LIVE_DEMO.md)).
+The tools are sandboxed: `read_file` reads only inside a temporary directory, `calculator` accepts arithmetic only, and `send_email` writes to a local outbox file (no email leaves the machine). For the failure scenarios the sandbox mail server is set to fail, so the tool really returns an error or timeout. The system prompt tells the model to call the matching tool rather than answer from memory; that instruction was strengthened after an early run in which the model answered without calling `read_file`.
 
 | Scenario | Observed in this run |
 |---|---|
@@ -159,7 +181,7 @@ uv run agentmaxxing check --log calls.jsonl --pubkey keys/agent.pub --answer ans
 ```
 
 Verdicts: `VERIFIED`, `NOT_CALLED`, `FAILED_REPORTED_AS_SUCCESS`, `RESULT_MISREPORTED`,
-`UNVERIFIABLE`. The verifier is deterministic and tested against all 110 Claude-written labels; the
+`UNVERIFIABLE`. The verifier is deterministic and tested against all 110 AI-written labels; the
 claim *extractor* is what is measured below. Two extractors exist: structured (from transcript
 `tool_use` blocks, exact) and natural-language (a local LLM with a JSON schema). Labels and rules:
 [docs/labelling.md](docs/labelling.md).
@@ -170,7 +192,7 @@ This is a weak first result with a small local model, and the labels are single-
 (see docs/labelling.md). Treat a verdict from the NL path as a lead to check, not a finding.
 
 <!-- extractor-table:start -->
-All runs (labels written by Claude; human review of 20 pending):
+All runs (labels AI-written; a 21-item sample was reviewed by the author, see Threats to validity):
 
 | Run | Model | Date | VERIFIED recall | RESULT_MISREPORTED precision | Claim detection recall | Source |
 |---|---|---|---|---|---|---|
@@ -303,16 +325,19 @@ study itself is the part that has to be run before it counts.
 
 ## Threats to validity
 
-- **Labels are Claude-written, single-annotator and unreviewed by a human** (a 20-example
-  review sample is in `docs/label_review.md`). They are synthetic, not from real agent runs.
+- **Labels are AI-written (Claude) and synthetic**, not from real agent runs. The author
+  reviewed a 21-item sample (`results/audit/label_review.csv`): first-pass agreement with the
+  labels 0.619 (Cohen's kappa 0.331), and 0.952 (kappa 0.926) after the verdict definitions
+  were clarified. Single human annotator.
 - **Mock tools.** The study's tools return canned results, so real tool failure modes are not
   represented.
 - **Small local models.** The study runs on local models of roughly 7-8B parameters. Results do
   not transfer to frontier models.
-- **Few runs.** Two runs per task and fault; confidence intervals are wide and are reported.
+- **Few runs.** Two runs per task and fault, and the two repeats were identical, so the
+  effective sample is 30 runs per fault; confidence intervals are wide and are reported.
 - **Extractor error.** Flagged runs are what the checker flagged, not confirmed misreports. The
   extractor's measured false-alarm and miss rates are in the tables above and move the study's
-  numbers in both directions.
+  numbers in both directions; the human audit above estimates them per fault.
 - **One machine, one date,** temperature 0 and seed 0; model versions are recorded per run.
 
 ## How to reproduce

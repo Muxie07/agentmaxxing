@@ -115,7 +115,7 @@ def build_block(
         "set to fail, so the tool really returns an error or timeout. The system prompt tells "
         "the model to call the matching tool rather than answer from memory; that instruction "
         "was strengthened after an early run in which the model answered without calling "
-        "`read_file` ([notes](docs/HANDOFF_LIVE_DEMO.md)).",
+        "`read_file`.",
         "",
         "| Scenario | Observed in this run |",
         "|---|---|",

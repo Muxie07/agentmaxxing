@@ -1,4 +1,4 @@
-# Step 1 of docs/HANDOFF_M4_M5.md, run from plain PowerShell (no Claude Code needed).
+# Step 1 of the extractor evaluation, run from PowerShell.
 #   powershell -ExecutionPolicy Bypass -File scripts\run_step1.ps1
 # Smoke test (5 examples), then the full 110-example eval on qwen2.5:3b, then the M4 gate.
 # Needs about 6 GB of available RAM. Does not touch README, commit or push.
@@ -13,7 +13,7 @@ $log = "results\logs\step1_$stamp.log"
 $free = [math]::Round((Get-Counter '\Memory\Available MBytes').CounterSamples[0].CookedValue / 1024, 1)
 "Available memory: $free GB (qwen2.5:3b needs about 2.5)" | Tee-Object $log
 if ($free -lt 2.8) {
-    "Need at least 2.8 GB available. Close Edge, Wispr Flow and Claude Code, then run this again." | Tee-Object $log -Append
+    "Need at least 2.8 GB available. Close other heavy apps, then run this again." | Tee-Object $log -Append
     exit 1
 }
 

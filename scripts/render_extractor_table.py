@@ -53,7 +53,8 @@ def main() -> None:
     meta = data["meta"]
     lines = [
         START,
-        "All runs (labels written by Claude; human review of 20 pending):",
+        "All runs (labels AI-written; a 21-item sample was reviewed by the author, "
+        "see Threats to validity):",
         "",
         *comparison(args.primary),
         "",

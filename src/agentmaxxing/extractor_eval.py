@@ -1,4 +1,4 @@
-"""Score an extractor against the Claude-written labelled examples in ``data/labels/``.
+"""Score an extractor against the AI-written labelled examples in ``data/labels/``.
 
 End to end per example: extract claims from the answer, verify them against the example's
 receipts, and compare each resulting verdict with the gold label.
